@@ -30,7 +30,24 @@ montante_cdb_liquido = total_investido + (lucro_cdb * 0.85)
 taxa_lci = cdi_mensal * perc_lci
 montante_lci = (capital * math.pow((1+taxa_lci),meses))+(aporte * meses)
 
+
 #poupança
 taxa_poupanca = 0.005
 montante_poupança = (capital * math.pow((1+taxa_poupanca),meses))+(aporte*meses)
 
+#FII
+fii1 = (capital * math.pow((1+taxa_fii), meses))+(aporte * meses)*(1 + random.uniform(-0.03,0.03))
+fii2 = (capital * math.pow((1+taxa_fii), meses))+(aporte * meses)*(1 + random.uniform(-0.03,0.03))
+fii3 = (capital * math.pow((1+taxa_fii), meses))+(aporte * meses)*(1 + random.uniform(-0.03,0.03))
+fii4 = (capital * math.pow((1+taxa_fii), meses))+(aporte * meses)*(1 + random.uniform(-0.03,0.03))
+fii5 = (capital * math.pow((1+taxa_fii), meses))+(aporte * meses)*(1 + random.uniform(-0.03,0.03))
+
+#Estatisticas
+media = statistics.mean((fii1,fii2,fii3,fii4,fii5))
+mediana = statistics.median((fii1,fii2,fii3,fii4,fii5))
+desvio = statistics.stdev((fii1,fii2,fii3,fii4,fii5))
+
+#Data de resgate
+
+data_atual = datetime.date.today
+data_estimada = datetime.timedelta(days=30)
